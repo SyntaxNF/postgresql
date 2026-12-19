@@ -2,7 +2,7 @@
 
 本仓库维护 PostgreSQL 18 的 SNF（Syntax Normal Form）模板，用于阅读 SQL 语法，并为语法编辑器和 SQL 生成器提供结构化输入。
 
-## 版本基线
+## 版本基线与覆盖范围
 
 以 [PostgreSQL 18 SQL Commands](https://www.postgresql.org/docs/18/sql-commands.html) 为基线。每个 `.snf` 文件首行链接到对应的官方语法页。
 
@@ -33,7 +33,9 @@
 
 ## 维护与检查
 
-维护时先阅读 [AGENTS.md](AGENTS.md)。检查命令按需手动运行；它们验证 SNF 结构与测试辅助生成行为，不执行数据库 SQL。
+维护时先阅读 [AGENTS.md](AGENTS.md)。定义文件名使用小写和连字符，首行保留官方来源；不手工修改或提交生成的 `*.snf.json`。
+
+以下检查按需运行，验证 SNF 结构和生成行为，不执行数据库 SQL。
 
 使用 Node.js 22，先安装并构建 parser，再显式指定本地构建。本仓库无需安装依赖：
 
@@ -46,7 +48,7 @@ npm test
 
 `npm run validate` 执行结构检查，`npm test` 执行回归检查；`validate:snf` 和 `test:regression` 是对应入口。脚本必须通过 `SNF_PARSER_WORKTREE_MODULE` 加载 parser，修改 parser 后需重新构建。
 
-定义使用小写、连字符文件名，首行保留官方来源链接。公共检查契约变更需同步四个模板仓库；生成的 `*.snf.json` 不手工修改或提交。
+调整共享检查约定时，同步使用同一套检查脚本的方言仓库。
 
 ## 许可证
 
