@@ -1,7 +1,7 @@
 {
   "name": "snf-postgres",
   "version": "0.0.1",
-  "description": "postgres snf define",
+  "description": "PostgreSQL 18 SNF definitions",
   "type": "module",
   "author": {
     "name": "baskwind",

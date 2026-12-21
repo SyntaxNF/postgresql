@@ -29,9 +29,12 @@ UPDATE SET
 } [, ...]
 
 # WHERE insert_action
-INSERT [( colname [, ...] )]
-[ OVERRIDING { SYSTEM | USER } VALUE ]
-{ VALUES ( { value_expression | DEFAULT } [, ...] ) | DEFAULT VALUES }
+INSERT
+    {
+        DEFAULT VALUES |
+        [ ( colname [, ...] ) ] [ OVERRIDING { SYSTEM | USER } VALUE ]
+            VALUES ( { value_expression | DEFAULT } [, ...] )
+    }
 
 # STATEMENT select_statement
 SELECT

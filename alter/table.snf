@@ -216,8 +216,11 @@ FOREIGN KEY ( colname [, ...] [, PERIOD colname ] )
 [ opclass [ ( { opclass_parameter = value } [, ...] ) ] ]
 [ { ASC | DESC } ] [ NULLS { FIRST | LAST } ]
 
-# WHERE on_delete_action, on_update_action
+# WHERE on_delete_action
 { NO ACTION | RESTRICT | CASCADE | SET NULL [ ( colname [, ...] ) ] | SET DEFAULT [ ( colname [, ...] ) ] }
+
+# WHERE on_update_action
+{ NO ACTION | RESTRICT | CASCADE | SET NULL | SET DEFAULT }
 
 # PARTOFIS partition_definition
 FOR VALUES partition_bound_definition

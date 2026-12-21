@@ -17,7 +17,14 @@ SELECT [ { ALL | DISTINCT [ ON ( col_expression [, ...] ) ] } ]
     locking_clause [...]
 
 # CASE TABLE
+[ WITH [ RECURSIVE ] with_query_definition [, ...] ]
 TABLE [ ONLY ] table [ * ]
+    [ { UNION | INTERSECT | EXCEPT } [ { ALL | DISTINCT } ] select_statement ]
+    [ ORDER BY order_by_expression [, ...] ]
+    [ LIMIT { limit | ALL } ]
+    [ OFFSET offset [ { ROW | ROWS } ] ]
+    [ FETCH { FIRST | NEXT } [ fetch ] { ROW | ROWS } { ONLY | WITH TIES } ]
+    locking_clause [...]
 
 # WHERE locking_clause
 FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } [ OF table [, ...] ] [ { NOWAIT | SKIP LOCKED } ]
